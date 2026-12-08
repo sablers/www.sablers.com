@@ -23,12 +23,12 @@
   unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2026;
 }
 
-/* Korean: only the Hangul used in the ko copy (see README to regenerate). */
+/* Korean: only the Hangul (plus space and full stop) the ko copy uses (see README). */
 @font-face {
   font-family: "Gowun Batang";
   src: url("/assets/fonts/gowun-batang.woff2") format("woff2");
   font-display: swap;
-  unicode-range: U+0020, U+AC00-D7A3;
+  unicode-range: U+0020, U+002E, U+AC00-D7A3;
 }
 
 @font-face {
@@ -36,7 +36,7 @@
   src: url("/assets/fonts/gowun-batang-bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
-  unicode-range: U+0020, U+AC00-D7A3;
+  unicode-range: U+0020, U+002E, U+AC00-D7A3;
 }
 
 :root {
@@ -292,6 +292,10 @@ h1:lang(ko) {
 .tagline:lang(zh-Hant) {
   font: clamp(21px, 2.1vw, 29px)/1.5 var(--chinese-hant);
   letter-spacing: 0.06em;
+}
+
+.tagline .beat {
+  display: inline-block;
 }
 
 .tagline::before {
