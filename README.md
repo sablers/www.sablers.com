@@ -25,9 +25,10 @@ and commit the regenerated files. GitHub Pages serves them as-is; there is no CI
   title, meta description, page text), the English share copy and the
   Organization data.
 - `tools/build.mjs`: writes `index.html` (English), `<slug>/index.html` for
-  each other locale, `404.html`, `sitemap.xml`, `robots.txt` and
-  `site.webmanifest`. It fails if Korean shows up outside the `ko` page (the
-  picker's own name "한국어" and the JSON-LD `alternateName` are allowed).
+  each other locale, `404.html`, `sitemap.xml`, `robots.txt`,
+  `site.webmanifest`, `llms.txt` and the IndexNow key file. It fails if
+  Korean shows up outside the `ko` page (the picker's own name "한국어" and
+  the JSON-LD `alternateName` are allowed).
   Don't hand-edit the generated files.
 
 ## Structure
@@ -88,18 +89,32 @@ Each page has a canonical URL, `hreflang` alternates for all locales plus
 `sitemap.xml`, which lists every locale URL with `xhtml:link` alternates.
 `404.html` is `noindex`.
 
-Google Search Console: verify the domain with a DNS TXT record at Porkbun
-after launch, then submit `https://www.sablers.com/sitemap.xml`. If you prefer
-the HTML-tag method instead, the marked comment in the root page's `<head>`
-(in `tools/build.mjs`) is where the `google-site-verification` meta goes.
+`robots.txt` allows everyone, with explicit groups for Googlebot, Bingbot,
+Yeti (Naver), Daumoa (Daum), OAI-SearchBot (ChatGPT search) and GPTBot
+(the list is `namedCrawlers` in `tools/build.mjs`). `llms.txt` is a short
+English summary for LLM tools.
+
+- **Analytics**: Google Analytics 4 (`G-FRSEENQJCT`, `gaMeasurementId` in
+  `tools/build.mjs`) via the async gtag.js loader at the end of `<head>` on
+  every page, including `404.html`.
+- **Verification**: Google Search Console: verify the domain with a DNS TXT
+  record at Porkbun after launch, then submit
+  `https://www.sablers.com/sitemap.xml`. Bing Webmaster Tools
+  (`msvalidate.01`) and Naver Search Advisor (`naver-site-verification`) use
+  HTML meta tags: the marked `SITE VERIFICATION` comment in the root page's
+  `<head>` (written by `tools/build.mjs`) is where they go, along with
+  `google-site-verification` if you use the HTML-tag method for Google.
+- **IndexNow**: the key is `indexNowKey` in `tools/build.mjs`; the build writes
+  `/<key>.txt` containing exactly the key. After deploying changes, submit
+  the changed URLs to `https://api.indexnow.org/indexnow` with that key.
 
 ## Fonts
 
 - `fraunces.woff2`: exact glyphs for "Sable Bandits" only.
 - `fraunces-text.woff2`, `eb-garamond-italic.woff2`: Latin-1 + Latin
   Extended-A, so all Latin-script languages render in the brand faces.
-- `gowun-batang*.woff2`: only the Hangul used in the `ko` copy, including the
-  404 page and the picker's "한국어" (~9 KB each),
+- `gowun-batang*.woff2`: only the Hangul used in the `ko` copy (plus space
+  and full stop), including the 404 page and the picker's "한국어" (~9 KB each),
   declared with a Hangul `unicode-range`, so non-Korean pages fetch them only
   if the visitor opens the language menu (to draw "한국어").
 - Japanese and Chinese use system Mincho/Song/Ming fonts (Hiragino, Yu Mincho,
@@ -110,7 +125,7 @@ the Hangul the `ko` copy renders to `ko.txt` with
 `node tools/build.mjs --hangul > ko.txt`, then:
 
 ```sh
-pyftsubset GowunBatang-Regular.ttf --text-file=ko.txt --unicodes=U+0020 \
+pyftsubset GowunBatang-Regular.ttf --text-file=ko.txt --unicodes=U+0020,U+002E \
   --flavor=woff2 --layout-features=kern,liga,calt,ccmp,mark,mkmk --no-hinting \
   --output-file=assets/fonts/gowun-batang.woff2
 # Repeat with GowunBatang-Bold.ttf → gowun-batang-bold.woff2

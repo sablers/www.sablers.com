@@ -1,0 +1,23 @@
+# Sable Bandits
+
+> Sable Bandits is a team. Our motto: "We do good work. We have a good time."
+
+This is the company's one-page site. It exists in 11 languages with the same content; the Korean name of the team is 검은단비산적단.
+
+## Contact
+
+- Email: [info@sablers.com](mailto:info@sablers.com)
+
+## Pages
+
+- [English](https://www.sablers.com/) (default)
+- [한국어](https://www.sablers.com/ko/)
+- [日本語](https://www.sablers.com/ja/)
+- [简体中文](https://www.sablers.com/zh-hans/)
+- [繁體中文](https://www.sablers.com/zh-hant/)
+- [Español](https://www.sablers.com/es/)
+- [Français](https://www.sablers.com/fr/)
+- [Deutsch](https://www.sablers.com/de/)
+- [Português](https://www.sablers.com/pt/)
+- [Italiano](https://www.sablers.com/it/)
+- [Bahasa Indonesia](https://www.sablers.com/id/)
