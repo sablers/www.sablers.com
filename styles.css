@@ -364,6 +364,150 @@ h1:lang(ko) {
   color: var(--paper);
 }
 
+/* ---------- Entrance ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Discrete transitions arrived after @property in the mask-capable engines. */
+  @supports (transition-behavior: allow-discrete) and (mask-composite: intersect) {
+    @property --sweep {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @property --core {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 0%;
+    }
+
+    @property --contact-progress {
+      syntax: "<number>";
+      inherits: false;
+      initial-value: 0;
+    }
+
+    @property --beat-offset {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    .hero {
+      --brush-ease: cubic-bezier(0.18, 0.60, 0.50, 1);
+      --settle-ease: cubic-bezier(0.25, 0.45, 0.40, 1);
+    }
+
+    /* Trace the ring before opening the center. The axes are half the image
+       box, so the ring's ~37% inner radius maps to a ~74% gradient stop. */
+    .hero .emblem img {
+      --emblem-mask:
+        radial-gradient(ellipse 50% 50% at 49% 48%,
+          #000 max(0%, calc(var(--core) - 4%)), transparent var(--core)),
+        conic-gradient(at 49% 48%,
+          #000 0deg max(0deg, calc(var(--sweep) - 27deg)),
+          #0009 max(0deg, calc(var(--sweep) - 18deg)),
+          transparent var(--sweep)),
+        radial-gradient(ellipse 50% 50% at 49% 48%,
+          transparent 71%, #000 73.2%);
+      -webkit-mask-image: var(--emblem-mask);
+      mask-image: var(--emblem-mask);
+      -webkit-mask-composite: source-over, source-in, source-over;
+      mask-composite: add, intersect;
+      animation: entrance-emblem 900ms var(--brush-ease) both,
+        entrance-unmask 0s 900ms forwards;
+    }
+
+    @keyframes entrance-emblem {
+      from {
+        --sweep: 10deg;
+      }
+      50% {
+        --core: 0%;
+        animation-timing-function: var(--settle-ease);
+      }
+      66.6667% {
+        --sweep: 387deg;
+      }
+      to {
+        --sweep: 387deg;
+        --core: 80%;
+      }
+    }
+
+    @keyframes entrance-unmask {
+      to {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+
+    /* Draw the rule, write each beat, then let the contact settle in. */
+    .hero .tagline::before {
+      transform-origin: left;
+      animation: entrance-rule 250ms var(--brush-ease) 550ms both;
+    }
+
+    @keyframes entrance-rule {
+      from { transform: scaleX(0); }
+      to { transform: none; }
+    }
+
+    .hero .tagline .beat {
+      --beat-mask: linear-gradient(90deg, #000 calc(50% - 0.3em), transparent calc(50% + 0.3em));
+      -webkit-mask-size: 250% calc(100% + 0.5em);
+      mask-size: 250% calc(100% + 0.5em);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-clip: no-clip;
+      mask-clip: no-clip;
+      transform: var(--beat-transform, translateX(var(--beat-offset)));
+      animation: entrance-beat 350ms var(--settle-ease) 750ms both;
+    }
+
+    .hero .tagline .beat + .beat {
+      animation-duration: 300ms;
+      animation-delay: 1150ms;
+    }
+
+    @keyframes entrance-beat {
+      from {
+        -webkit-mask-position: 100% center;
+        mask-position: 100% center;
+        --beat-offset: -0.035em;
+      }
+      0%, 99.9% {
+        -webkit-mask-image: var(--beat-mask);
+        mask-image: var(--beat-mask);
+        --beat-transform: initial;
+      }
+      to {
+        -webkit-mask-position: 0% center;
+        mask-position: 0% center;
+        -webkit-mask-image: none;
+        mask-image: none;
+        --beat-offset: 0px;
+        --beat-transform: none;
+      }
+    }
+
+    .hero .contact {
+      opacity: var(--contact-progress);
+      transform: var(--contact-transform, translateY(calc(6px * (1 - var(--contact-progress)))));
+      animation: entrance-contact 400ms var(--settle-ease) 1000ms both;
+    }
+
+    /* Drop the transform at rest to preserve native text pixel snapping. */
+    @keyframes entrance-contact {
+      0%, 99.9% { --contact-transform: initial; }
+      to {
+        --contact-progress: 1;
+        --contact-transform: none;
+      }
+    }
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .colophon {
