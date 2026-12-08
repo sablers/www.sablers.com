@@ -1,0 +1,286 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/fraunces.woff2") format("woff2");
+  font-weight: 650;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/assets/fonts/eb-garamond-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("/assets/fonts/gowun-batang.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("/assets/fonts/gowun-batang-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fdf1df;
+  --ink: #251d15;
+  --vermilion: #d45324;
+  --rule: #251d1552;
+  --display: "Fraunces", Georgia, serif;
+  --korean: "Gowun Batang", "AppleMyungjo", Batang, "Noto Serif CJK KR", serif;
+  --italic: "EB Garamond", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body::after {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background: url("/assets/paper.png");
+  opacity: 0.34;
+  pointer-events: none;
+  content: "";
+}
+
+.sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(86%, 1240px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: 26px 22px;
+}
+
+.masthead {
+  display: flex;
+  min-height: 60px;
+  align-items: start;
+  justify-content: flex-end;
+  border-bottom: 3px double var(--rule);
+}
+
+.languages {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: 13px var(--mono);
+}
+
+.languages[hidden] {
+  display: none;
+}
+
+.languages button {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.languages button:lang(ko) {
+  font: 16px var(--korean);
+}
+
+.languages button[aria-pressed="true"]::after {
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 7px;
+  height: 2px;
+  background: var(--vermilion);
+  content: "";
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 84px);
+  align-items: center;
+  padding-block: clamp(28px, 5vh, 68px);
+}
+
+.emblem {
+  display: block;
+  width: min(100%, 45vw, 536px);
+  justify-self: center;
+}
+
+.emblem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font: 650 clamp(54px, 8.65vw, 126px)/0.91 var(--display);
+  letter-spacing: -0.035em;
+}
+
+h1:lang(ko) {
+  font: 700 clamp(30px, 4.55vw, 68px)/1.13 var(--korean);
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+
+.alternate-name {
+  margin-top: clamp(14px, 2vw, 28px);
+  font: 650 clamp(19px, 2.2vw, 30px)/1.2 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.alternate-name:lang(ko) {
+  font: clamp(19px, 2.2vw, 30px)/1.4 var(--korean);
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  margin-top: clamp(24px, 3vw, 41px);
+  font: italic clamp(23px, 2.65vw, 38px)/1.2 var(--italic);
+}
+
+.tagline:lang(ko) {
+  font: clamp(22px, 2.2vw, 30px)/1.4 var(--korean);
+}
+
+.tagline::before {
+  display: block;
+  width: 27px;
+  height: 2px;
+  margin-bottom: 16px;
+  background: var(--vermilion);
+  content: "";
+}
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font: 13px/1.5 var(--mono);
+}
+
+.colophon small {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.28em;
+}
+
+a:hover {
+  text-decoration-color: var(--vermilion);
+}
+
+.colophon a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.missing {
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  padding-block: 32px;
+  text-align: center;
+}
+
+.missing .emblem {
+  width: min(220px, 70vw);
+}
+
+.missing h1 {
+  font-size: clamp(36px, 6vw, 60px);
+}
+
+.missing a {
+  justify-self: center;
+  padding-block: 12px;
+  font: 14px var(--mono);
+}
+
+@media (max-width: 720px) {
+  .sheet {
+    width: auto;
+    margin-inline: clamp(16px, 6.15vw, 36px);
+    padding-block: 13px 14px;
+  }
+
+  .masthead {
+    min-height: 52px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    align-content: center;
+    padding-block: 14px 36px;
+    text-align: center;
+  }
+
+  .emblem {
+    width: min(100%, 84vw, 320px);
+  }
+
+  h1 {
+    font-size: clamp(37px, 13vw, 68px);
+    line-height: 1;
+  }
+
+  h1:lang(ko) {
+    font-size: clamp(29px, 10.6vw, 54px);
+  }
+
+  .alternate-name {
+    margin-top: 10px;
+  }
+
+  .tagline {
+    margin-top: 24px;
+    font-size: 27px;
+  }
+
+  .tagline::before {
+    width: 21px;
+    margin: 0 auto 12px;
+  }
+
+  .colophon {
+    font-size: 11px;
+  }
+}
