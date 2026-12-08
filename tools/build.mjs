@@ -36,8 +36,8 @@ const escape = (value) => String(value)
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-// The tagline is two short beats. Each beat is an inline-block, so a narrow
-// screen breaks the line between beats, never inside one ("…a good / time.").
+// Space-separated beats can wrap as units. Japanese and Chinese taglines
+// use a single span because there is no space between the sentences.
 const beats = (tagline) => tagline.split(/(?<=[.。]) /)
   .map((beat) => `<span class="beat">${escape(beat)}</span>`).join(' ');
 
