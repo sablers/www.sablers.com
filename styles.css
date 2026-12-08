@@ -1,3 +1,4 @@
+/* Brand name "Sable Bandits" only (exact-glyph subset, unchanged). */
 @font-face {
   font-family: "Fraunces";
   src: url("/assets/fonts/fraunces.woff2") format("woff2");
@@ -5,17 +6,29 @@
   font-display: swap;
 }
 
+/* Latin-1 + Latin Extended-A subset for translated headings (404 page). */
+@font-face {
+  font-family: "Fraunces Text";
+  src: url("/assets/fonts/fraunces-text.woff2") format("woff2");
+  font-weight: 650;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2026;
+}
+
 @font-face {
   font-family: "EB Garamond";
   src: url("/assets/fonts/eb-garamond-italic.woff2") format("woff2");
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2026;
 }
 
+/* Korean: only the Hangul used in the ko copy (see README to regenerate). */
 @font-face {
   font-family: "Gowun Batang";
   src: url("/assets/fonts/gowun-batang.woff2") format("woff2");
   font-display: swap;
+  unicode-range: U+0020, U+AC00-D7A3;
 }
 
 @font-face {
@@ -23,6 +36,7 @@
   src: url("/assets/fonts/gowun-batang-bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
+  unicode-range: U+0020, U+AC00-D7A3;
 }
 
 :root {
@@ -31,14 +45,25 @@
   --ink: #251d15;
   --vermilion: #d45324;
   --rule: #251d1552;
-  --display: "Fraunces", Georgia, serif;
-  --korean: "Gowun Batang", "AppleMyungjo", Batang, "Noto Serif CJK KR", serif;
+  --tint: #251d1514;
+  --display: "Fraunces", "Fraunces Text", Georgia, serif;
+  --display-text: "Fraunces Text", Georgia, serif;
   --italic: "EB Garamond", Georgia, serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  /* CJK: web font for Korean (tiny subset); system Mincho/Song/Ming for ja/zh. */
+  --korean: "Gowun Batang", "AppleMyungjo", "Nanum Myeongjo", Batang, "Noto Serif KR", "Noto Serif CJK KR", serif;
+  --japanese: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", "MS PMincho", serif;
+  --chinese-hans: "Songti SC", STSong, "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif;
+  --chinese-hant: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, MingLiU, serif;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -57,71 +82,163 @@ body::after {
   content: "";
 }
 
+/* 404 only: hide translatable text for a moment while its locale is applied. */
+.i18n-pending [data-i18n],
+.i18n-pending .picker {
+  visibility: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .sheet {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  width: min(86%, 1240px);
+  width: min(88%, 1320px);
   min-height: 100vh;
   min-height: 100svh;
   margin-inline: auto;
-  padding-block: 26px 22px;
+  padding-block: 20px 16px;
 }
+
+/* ---------- Masthead & language picker ---------- */
 
 .masthead {
   display: flex;
-  min-height: 60px;
-  align-items: start;
+  min-height: 58px;
+  align-items: center;
   justify-content: flex-end;
   border-bottom: 3px double var(--rule);
 }
 
-.languages {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font: 13px var(--mono);
-}
-
-.languages[hidden] {
-  display: none;
-}
-
-.languages button {
+.picker {
   position: relative;
+  z-index: 2;
+}
+
+.picker summary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 8px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  font: 14px/1 var(--mono);
+  list-style: none;
   cursor: pointer;
 }
 
-.languages button:lang(ko) {
-  font: 16px var(--korean);
+.picker summary::-webkit-details-marker {
+  display: none;
 }
 
-.languages button[aria-pressed="true"]::after {
-  position: absolute;
-  inset-inline: 8px;
-  bottom: 7px;
-  height: 2px;
-  background: var(--vermilion);
+.picker summary:hover,
+.picker[open] summary {
+  border-color: var(--rule);
+}
+
+/* A small woodcut-style chevron. */
+.picker summary::after {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
   content: "";
 }
 
+.picker[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.picker-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 13.5em;
+  margin: 0;
+  padding: 6px 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--rule);
+  list-style: none;
+}
+
+.picker-list a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  font: 15px/1.2 var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.picker-list a::before {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  content: "";
+}
+
+.picker-list a[aria-current="page"]::before {
+  background: var(--vermilion);
+}
+
+.picker-list a:hover,
+.picker-list a:focus-visible {
+  background: var(--tint);
+}
+
+.picker-list a:focus-visible {
+  outline-offset: -4px;
+}
+
+.picker-list a:lang(ko),
+.picker-current:lang(ko) {
+  font-family: var(--korean);
+  font-size: 16px;
+}
+
+.picker-list a:lang(ja),
+.picker-current:lang(ja) {
+  font-family: var(--japanese);
+}
+
+.picker-list a:lang(zh-Hans),
+.picker-current:lang(zh-Hans) {
+  font-family: var(--chinese-hans);
+}
+
+.picker-list a:lang(zh-Hant),
+.picker-current:lang(zh-Hant) {
+  font-family: var(--chinese-hant);
+}
+
+/* ---------- Hero ---------- */
+
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 84px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
   align-items: center;
-  padding-block: clamp(28px, 5vh, 68px);
+  align-content: center;
+  padding-block: clamp(28px, 5vh, 60px);
 }
 
 .emblem {
   display: block;
-  width: min(100%, 45vw, 536px);
+  width: min(100%, 46vw, 640px, 66svh);
   justify-self: center;
 }
 
@@ -132,49 +249,107 @@ body::after {
 }
 
 h1,
+h2,
 p {
   margin: 0;
 }
 
 h1 {
-  font: 650 clamp(54px, 8.65vw, 126px)/0.91 var(--display);
+  font: 650 clamp(54px, 8.2vw, 136px)/0.91 var(--display);
   letter-spacing: -0.035em;
 }
 
 h1:lang(ko) {
-  font: 700 clamp(30px, 4.55vw, 68px)/1.13 var(--korean);
+  font: 700 clamp(30px, 4.4vw, 74px)/1.15 var(--korean);
   letter-spacing: -0.045em;
   word-break: keep-all;
 }
 
 .alternate-name {
-  margin-top: clamp(14px, 2vw, 28px);
-  font: 650 clamp(19px, 2.2vw, 30px)/1.2 var(--display);
-  letter-spacing: -0.025em;
-}
-
-.alternate-name:lang(ko) {
-  font: clamp(19px, 2.2vw, 30px)/1.4 var(--korean);
-  letter-spacing: 0.04em;
+  margin-top: clamp(12px, 1.6vw, 22px);
+  font: 650 clamp(19px, 2.1vw, 28px)/1.2 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .tagline {
-  margin-top: clamp(24px, 3vw, 41px);
-  font: italic clamp(23px, 2.65vw, 38px)/1.2 var(--italic);
+  margin-top: clamp(22px, 2.6vw, 36px);
+  font: italic clamp(23px, 2.6vw, 40px)/1.2 var(--italic);
 }
 
 .tagline:lang(ko) {
   font: clamp(22px, 2.2vw, 30px)/1.4 var(--korean);
 }
 
+.tagline:lang(ja) {
+  font: clamp(21px, 2.1vw, 29px)/1.5 var(--japanese);
+  letter-spacing: 0.04em;
+}
+
+.tagline:lang(zh-Hans) {
+  font: clamp(21px, 2.1vw, 29px)/1.5 var(--chinese-hans);
+  letter-spacing: 0.06em;
+}
+
+.tagline:lang(zh-Hant) {
+  font: clamp(21px, 2.1vw, 29px)/1.5 var(--chinese-hant);
+  letter-spacing: 0.06em;
+}
+
 .tagline::before {
   display: block;
   width: 27px;
   height: 2px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   background: var(--vermilion);
   content: "";
 }
+
+/* ---------- Contact ---------- */
+
+.contact {
+  margin-top: clamp(30px, 3.6vw, 52px);
+}
+
+.contact-label {
+  margin-bottom: 10px;
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.contact-label:lang(ko) {
+  font: 700 15px/1.4 var(--korean);
+  letter-spacing: 0.08em;
+}
+
+.contact-label:lang(ja),
+.contact-label:lang(zh) {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.contact-link {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  font: 17px/1 var(--mono);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-link::after {
+  content: "→";
+}
+
+.contact-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Footer ---------- */
 
 .colophon {
   display: flex;
@@ -182,7 +357,7 @@ h1:lang(ko) {
   align-items: center;
   flex-wrap: wrap;
   gap: 0 16px;
-  padding-top: 8px;
+  min-height: 44px;
   border-top: 1px solid var(--rule);
   font: 13px/1.5 var(--mono);
 }
@@ -212,6 +387,8 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* ---------- 404 ---------- */
+
 .missing {
   display: grid;
   place-content: center;
@@ -221,24 +398,46 @@ a:hover {
 }
 
 .missing .emblem {
-  width: min(220px, 70vw);
+  width: min(220px, 60vw);
 }
 
 .missing h1 {
-  font-size: clamp(36px, 6vw, 60px);
+  font: 650 clamp(34px, 5.5vw, 56px)/1.1 var(--display-text);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.missing a {
+.missing h1:lang(ko) {
+  font: 700 clamp(28px, 4.4vw, 46px)/1.3 var(--korean);
+}
+
+.missing h1:lang(ja) {
+  font: 600 clamp(26px, 4.2vw, 44px)/1.4 var(--japanese);
+}
+
+.missing h1:lang(zh-Hans) {
+  font: 600 clamp(26px, 4.2vw, 44px)/1.4 var(--chinese-hans);
+}
+
+.missing h1:lang(zh-Hant) {
+  font: 600 clamp(26px, 4.2vw, 44px)/1.4 var(--chinese-hant);
+}
+
+.missing .back-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   justify-self: center;
-  padding-block: 12px;
-  font: 14px var(--mono);
+  font: 15px var(--mono);
 }
 
-@media (max-width: 720px) {
+/* ---------- Small screens ---------- */
+
+@media (max-width: 820px) {
   .sheet {
     width: auto;
-    margin-inline: clamp(16px, 6.15vw, 36px);
-    padding-block: 13px 14px;
+    margin-inline: clamp(16px, 6vw, 36px);
+    padding-block: 6px 6px;
   }
 
   .masthead {
@@ -248,31 +447,31 @@ a:hover {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    align-content: center;
-    padding-block: 14px 36px;
+    padding-block: 18px 28px;
     text-align: center;
   }
 
   .emblem {
-    width: min(100%, 84vw, 320px);
+    width: min(100%, 72vw, 340px);
+    margin-bottom: 18px;
   }
 
   h1 {
-    font-size: clamp(37px, 13vw, 68px);
+    font-size: clamp(37px, 13vw, 64px);
     line-height: 1;
   }
 
   h1:lang(ko) {
-    font-size: clamp(29px, 10.6vw, 54px);
+    font-size: clamp(29px, 10.4vw, 52px);
   }
 
   .alternate-name {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .tagline {
-    margin-top: 24px;
-    font-size: 27px;
+    margin-top: 20px;
+    font-size: 25px;
   }
 
   .tagline::before {
@@ -280,7 +479,23 @@ a:hover {
     margin: 0 auto 12px;
   }
 
+  .contact {
+    margin-top: 26px;
+  }
+
+  .contact-link {
+    padding: 0 16px;
+    font-size: 16px;
+  }
+
   .colophon {
-    font-size: 11px;
+    justify-content: center;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 820px) and (max-height: 640px) {
+  .emblem {
+    width: min(100%, 56vw, 220px);
   }
 }
