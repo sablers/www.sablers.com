@@ -142,6 +142,7 @@ function homePage(locale) {
   // Search-engine ownership verification, root page only (each console checks
   // https://www.sablers.com/). Paste the values from the consoles into the
   // commented tags in tools/build.mjs, uncomment them, then rebuild.
+  // Naver: added 2026-12-08 (live tag below the comment block).
   const verification = isRoot
     ? `
   <!-- SITE VERIFICATION (search consoles) ==================================
@@ -153,6 +154,7 @@ function homePage(locale) {
        NAVER SEARCH ADVISOR (Site ownership verification → HTML tag):
        <meta name="naver-site-verification" content="…">
        ======================================================================= -->
+  <meta name="naver-site-verification" content="f51f8783c7981d32d768627de4187d0843011fd0" />
 `
     : '';
   return `<!doctype html>
