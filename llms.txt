@@ -1,6 +1,6 @@
 # Sable Bandits
 
-> Sable Bandits is a team. Our motto: "We work. We enjoy it."
+> Sable Bandits is a team. Our motto: "We work. We enjoy."
 
 This is the company's one-page site. It exists in 11 languages with the same content; the Korean name of the team is 검은단비산적단.
 

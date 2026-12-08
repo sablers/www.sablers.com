@@ -14,10 +14,10 @@ export const locales = [
     hreflang: 'en',
     slug: '',
     label: 'English',
-    title: 'Sable Bandits — We work. We enjoy it.',
-    description: 'Sable Bandits — We work. We enjoy it. Write to us at info@sablers.com.',
+    title: 'Sable Bandits — We work. We enjoy.',
+    description: 'Sable Bandits — We work. We enjoy. Write to us at info@sablers.com.',
     name: 'Sable Bandits',
-    tagline: 'We work. We enjoy it.',
+    tagline: 'We work. We enjoy.',
     logoAlt: 'Woodcut marten with a vermilion headband inside an ink circle',
     languageLabel: 'Language',
     contact: 'Contact',
@@ -194,11 +194,11 @@ export const locales = [
 export const share = {
   siteName: 'Sable Bandits',
   title: 'Sable Bandits',
-  description: 'Sable Bandits — We work. We enjoy it.',
+  description: 'Sable Bandits — We work. We enjoy.',
   image: '/assets/og.png',
   imageWidth: 1200,
   imageHeight: 630,
-  imageAlt: 'A woodcut marten in a vermilion headband beside the words “Sable Bandits” and “We work. We enjoy it.”',
+  imageAlt: 'A woodcut marten in a vermilion headband beside the words “Sable Bandits” and “We work. We enjoy.”',
 };
 
 export const organization = {
