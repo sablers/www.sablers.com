@@ -169,7 +169,6 @@ body::after {
   padding: 6px 0;
   border: 2px solid var(--ink);
   background: var(--paper);
-  box-shadow: 4px 4px 0 var(--rule);
   list-style: none;
 }
 
@@ -326,6 +325,18 @@ h1:lang(ko) {
 .contact-label:lang(zh) {
   font-size: 14px;
   letter-spacing: 0.08em;
+}
+
+.contact-label:lang(ja) {
+  font-family: var(--japanese);
+}
+
+.contact-label:lang(zh-Hans) {
+  font-family: var(--chinese-hans);
+}
+
+.contact-label:lang(zh-Hant) {
+  font-family: var(--chinese-hant);
 }
 
 .contact-link {

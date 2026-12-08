@@ -241,7 +241,7 @@ ${generatedNote}
 <body>
   <div class="sheet">
     <header class="masthead">
-${picker(null)}
+${picker(english)}
     </header>
     <main class="missing">
       <picture class="emblem">
