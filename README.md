@@ -1,4 +1,4 @@
-# Sable Bandits · 검은단비산적단
+# Sable Bandits · 검은담비산적단
 
 The static company site for [www.sablers.com](https://www.sablers.com/).
 
@@ -70,7 +70,7 @@ transparency in WebP and to the exact page ivory in PNG.
   prefix in the missing URL wins (`/ja/foo` → Japanese), then the saved
   choice, then English. Its back link goes to that locale's home page.
 - Share tags (`og:*`, `twitter:*`, `og.png`) are English on every page. Titles
-  and meta descriptions are per locale. The Korean name 검은단비산적단 is shown
+  and meta descriptions are per locale. The Korean name 검은담비산적단 is shown
   only on `/ko/` (and on the 404 page when it is in Korean).
 
 ### Add a language
