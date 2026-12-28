@@ -30,19 +30,19 @@ export const locales = [
     hreflang: 'ko',
     slug: 'ko',
     label: '한국어',
-    title: '검은단비산적단 — 합니다. 즐깁니다.',
-    description: '검은단비산적단 — 합니다. 즐깁니다. 문의는 info@sablers.com으로 보내 주세요.',
-    name: '검은단비산적단',
+    title: '검은담비산적단 — 합니다. 즐깁니다.',
+    description: '검은담비산적단 — 합니다. 즐깁니다. 문의는 info@sablers.com으로 보내 주세요.',
+    name: '검은담비산적단',
     // Only the ko page shows a second name (the English one) under the h1.
     alternateName: 'Sable Bandits',
     tagline: '합니다. 즐깁니다.',
     logoAlt: '먹빛 원 안에 주홍색 머리띠를 두른 목판화 담비',
     languageLabel: '언어',
     contact: '문의',
-    copyright: '© 2019 검은단비산적단',
-    notFoundTitle: '페이지를 찾을 수 없어요 — 검은단비산적단',
+    copyright: '© 2019 검은담비산적단',
+    notFoundTitle: '페이지를 찾을 수 없어요 — 검은담비산적단',
     notFound: '페이지를 찾을 수 없어요',
-    backHome: '검은단비산적단으로 돌아가기',
+    backHome: '검은담비산적단으로 돌아가기',
   },
   {
     hreflang: 'ja',
@@ -203,7 +203,7 @@ export const share = {
 
 export const organization = {
   name: 'Sable Bandits',
-  alternateName: '검은단비산적단',
+  alternateName: '검은담비산적단',
   email: 'info@sablers.com',
   logo: '/assets/logo-512.png',
 };
